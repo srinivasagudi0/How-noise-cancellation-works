@@ -5,13 +5,14 @@ original.width = 800;
 original.height = 110;
 let time = 0;
 
-const antiNoise = document.getElementById('anti-noise');
-const antiCtx = antiNoise.getContext('2d');
+const antiNoise = document.getElementById("antiNoise");
+const antiCtx = antiNoise.getContext("2d");
 antiNoise.width = 800;
 antiNoise.height = 110;
 
-const phaseSlider = document.getElementById('phase');
-const phaseValue = document.getElementById('phaseValue');
+const phaseSlider = document.getElementById("phase");
+const phaseValue = document.getElementById("phaseValue");
+
 let phase = 0;
 
 function drawWave() {
