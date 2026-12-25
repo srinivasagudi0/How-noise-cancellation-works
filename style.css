@@ -50,3 +50,7 @@ h3 {
 #phaseValue {
     font-weight: bold;
 }
+
+#combined {
+    height: 160px;
+}

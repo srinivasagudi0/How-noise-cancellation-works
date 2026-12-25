@@ -15,6 +15,12 @@ const phaseValue = document.getElementById("phaseValue");
 
 let phase = 0;
 
+const combined = document.getElementById("combined");
+const combinedCtx = combined.getContext("2d");
+
+combined.width = 800;
+combined.height = 160;
+
 function drawWave() {
     ctx.clearRect(0, 0, original.width, original.height);
 
@@ -34,6 +40,7 @@ function drawWave() {
 
     ctx.stroke();
     drawAntiNoise();
+    drawCombined();
     time += 0.05;
     requestAnimationFrame(drawWave);
 }
@@ -62,5 +69,29 @@ phaseSlider.addEventListener("input", () => {
     phase = Number(phaseSlider.value) * Math.PI / 180;
     phaseValue.textContent = phaseSlider.value + "°";
 });
+
+function drawCombined() {
+    combinedCtx.clearRect(0, 0, 800, 160);
+
+    combinedCtx.beginPath();
+    combinedCtx.strokeStyle = "#22ad85";
+    combinedCtx.lineWidth = 3;
+
+    for (let x = 0; x <= 800; x++) {
+        let wave1 = Math.sin(x * 0.025 - time) * 35;
+        let wave2 = Math.sin(x * 0.025 - time + phase) * 35;
+
+        let result = wave1 + wave2;
+        let y = 80 + result;
+
+        if (x === 0) {
+            combinedCtx.moveTo(x, y);
+        } else {
+            combinedCtx.lineTo(x, y);
+        }
+    }
+
+    combinedCtx.stroke();
+}
 
 drawWave();
