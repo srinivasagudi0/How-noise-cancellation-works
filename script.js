@@ -33,8 +33,34 @@ function drawWave() {
     }
 
     ctx.stroke();
+    drawAntiNoise();
     time += 0.05;
     requestAnimationFrame(drawWave);
 }
+
+function drawAntiNoise() {
+    antiCtx.clearRect(0, 0, 800, 110);
+
+    antiCtx.beginPath();
+    antiCtx.strokeStyle = "#e9a23b";
+    antiCtx.lineWidth = 3;
+
+    for (let x = 0; x <= 800; x++) {
+        let y = 55 + Math.sin(x * 0.025 - time + phase) * 35;
+
+        if (x === 0) {
+            antiCtx.moveTo(x, y);
+        } else {
+            antiCtx.lineTo(x, y);
+        }
+    }
+
+    antiCtx.stroke();
+}
+
+phaseSlider.addEventListener("input", () => {
+    phase = Number(phaseSlider.value) * Math.PI / 180;
+    phaseValue.textContent = phaseSlider.value + "°";
+});
 
 drawWave();
