@@ -14,3 +14,39 @@ h1 {
 p {
     color: #a0a0b0;
 }
+
+#simulation {
+    max-width: 800px;
+    margin: 30px auto;
+}
+
+canvas {
+    width: 100%;
+    height: 110px;
+    background-color: #1b1b26;
+    border-radius: 12px;
+    display: block;
+}
+
+h3 {
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+#controls {
+    background-color: #1b1b26;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 760px;
+    margin: auto;
+}
+
+#phase {
+    width: 80%;
+    accent-color: #438af5;
+    cursor: pointer;
+}
+
+#phaseValue {
+    font-weight: bold;
+}
