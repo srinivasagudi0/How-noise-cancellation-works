@@ -1,0 +1,16 @@
+body {
+    background: #101018;
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 50px;
+}
+
+p {
+    color: #a0a0b0;
+}
